@@ -1,0 +1,167 @@
+{
+ "@id": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data-viewer",
+ "@type": "Dataset",
+ "title": "Medicare Monthly Enrollment : 2026-08-01",
+ "description": "The Medicare Monthly Enrollment data provides current monthly information on the number of Medicare beneficiaries with hospital/medical coverage and prescription drug coverage, available for several geographic areas including national, state/territory, and county. The hospital/medical coverage data can be broken down further by health care delivery (Original Medicare versus Medicare Advantage and Other Health Plans) and the prescription drug coverage data can be examined by those enrolled in stand-alone Prescription Drug Plans and those enrolled in Medicare Advantage Prescription Drug plans. The dataset provides monthly and yearly enrollee trends.",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Office of Enterprise Data and Analytics (OEDA)",
+  "subOrganizationOf": [
+   {
+    "@type": "Organization",
+    "name": "Centers for Medicare and Medicaid Services (CMS)"
+   }
+  ]
+ },
+ "contactPoint": {
+  "@type": "Kind",
+  "fn": "IPAG Data Products - OEDA",
+  "hasEmail": "mailto:IPAG_Data_Products@cms.hhs.gov"
+ },
+ "identifier": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data-viewer",
+ "accessRights": "public",
+ "sourceSite": "data.cms.gov",
+ "sourceCatalog": "https://data.cms.gov/data.json",
+ "modified": "2026-11-24",
+ "language": [
+  "en"
+ ],
+ "temporal": [
+  {
+   "@type": "PeriodOfTime",
+   "startDate": "2026-08-01",
+   "endDate": "2026-08-31"
+  }
+ ],
+ "landingPage": {
+  "@type": "Document",
+  "title": "Medicare Monthly Enrollment",
+  "accessURL": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment"
+ },
+ "describedBy": {
+  "@type": "Distribution",
+  "title": "Medicare Monthly Enrollment : 2026-08-01 data dictionary",
+  "downloadURL": "https://data.cms.gov/resources/medicare-monthly-enrollment-data-dictionary"
+ },
+ "keyword": [
+  "National",
+  "States & Territories",
+  "Counties",
+  "Medicare",
+  "Original Medicare",
+  "Medicare Advantage",
+  "Medicare Prescription Drug",
+  "Beneficiary Enrollment",
+  "Health Equity"
+ ],
+ "theme": [
+  "Medicare"
+ ],
+ "accrualPeriodicity": "monthly",
+ "accessLevel": "public",
+ "bureauCode": [
+  "009:38"
+ ],
+ "programCode": [
+  "009:000"
+ ],
+ "references": [
+  "https://data.cms.gov/resources/medicare-monthly-enrollment-methodology"
+ ],
+ "distribution": [
+  {
+   "@type": "Distribution",
+   "format": "API",
+   "accessURL": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data",
+   "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/d7fabe1e-d19b-4333-9eff-e80e0643f2fd",
+   "description": "latest",
+   "title": "Medicare Monthly Enrollment : 2026-08-01",
+   "describedBy": {
+    "@type": "Distribution",
+    "title": "Data dictionary for Medicare Monthly Enrollment : 2026-08-01",
+    "downloadURL": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/dictionary",
+    "mediaType": "application/json"
+   },
+   "modified": "2026-11-24",
+   "temporal": [
+    {
+     "@type": "PeriodOfTime",
+     "startDate": "2026-08-01",
+     "endDate": "2026-08-31"
+    }
+   ],
+   "license": "https://www.usa.gov/government-works"
+  },
+  {
+   "@type": "Distribution",
+   "downloadURL": "https://data.cms.gov/sites/default/files/2026-11/8c142282-f324-449e-8002-cd9ee6fadc95/Medicare%20Monthly%20Enrollment%20Data_August%202026.csv",
+   "mediaType": "text/csv",
+   "format": "CSV",
+   "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/26d19147-5098-4e3c-b440-a275184c118d",
+   "title": "Medicare Monthly Enrollment : 2026-08-01",
+   "describedBy": {
+    "@type": "Distribution",
+    "title": "Data dictionary for Medicare Monthly Enrollment : 2026-08-01",
+    "downloadURL": "https://data.cms.gov/data-api/v1/dataset/26d19147-5098-4e3c-b440-a275184c118d/dictionary",
+    "mediaType": "application/json"
+   },
+   "modified": "2026-11-24",
+   "temporal": [
+    {
+     "@type": "PeriodOfTime",
+     "startDate": "2026-08-01",
+     "endDate": "2026-08-31"
+    }
+   ],
+   "license": "https://www.usa.gov/government-works"
+  },
+  {
+   "@type": "Distribution",
+   "format": "API",
+   "accessURL": "https://data.cms.gov/data-api/v1/dataset/26d19147-5098-4e3c-b440-a275184c118d/data",
+   "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/26d19147-5098-4e3c-b440-a275184c118d",
+   "title": "Medicare Monthly Enrollment : 2026-08-01",
+   "describedBy": {
+    "@type": "Distribution",
+    "title": "Data dictionary for Medicare Monthly Enrollment : 2026-08-01",
+    "downloadURL": "https://data.cms.gov/data-api/v1/dataset/26d19147-5098-4e3c-b440-a275184c118d/dictionary",
+    "mediaType": "application/json"
+   },
+   "modified": "2026-11-24",
+   "temporal": [
+    {
+     "@type": "PeriodOfTime",
+     "startDate": "2026-08-01",
+     "endDate": "2026-08-31"
+    }
+   ],
+   "license": "https://www.usa.gov/government-works"
+  }
+ ],
+ "inSeries": [
+  {
+   "@id": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data",
+   "@type": "DatasetSeries",
+   "title": "Medicare Monthly Enrollment",
+   "description": "The Medicare Monthly Enrollment data provides current monthly information on the number of Medicare beneficiaries with hospital/medical coverage and prescription drug coverage, available for several geographic areas including national, state/territory, and county. The hospital/medical coverage data can be broken down further by health care delivery (Original Medicare versus Medicare Advantage and Other Health Plans) and the prescription drug coverage data can be examined by those enrolled in stand-alone Prescription Drug Plans and those enrolled in Medicare Advantage Prescription Drug plans. The dataset provides monthly and yearly enrollee trends.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Office of Enterprise Data and Analytics (OEDA)",
+    "subOrganizationOf": [
+     {
+      "@type": "Organization",
+      "name": "Centers for Medicare and Medicaid Services (CMS)"
+     }
+    ]
+   },
+   "contactPoint": [
+    {
+     "@type": "Kind",
+     "fn": "IPAG Data Products - OEDA",
+     "hasEmail": "mailto:IPAG_Data_Products@cms.hhs.gov"
+    }
+   ],
+   "identifier": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data"
+  }
+ ]
+}

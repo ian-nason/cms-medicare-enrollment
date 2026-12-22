@@ -1,0 +1,66 @@
+repo: Nason/cms-medicare-enrollment-database
+file: cms_medicare_enrollment.duckdb
+pretty_name: Medicare Monthly Enrollment by National, State & County, 2013-2026
+license: other
+license_name: us-government-public-domain
+license_link: https://www.usa.gov/government-works
+tags: [medicare, cms, enrollment, beneficiaries, medicare-advantage, part-d, counties, states, public-data, duckdb]
+size_category: 1M<n<10M
+alias: db
+intro: |
+  The complete CMS **Medicare Monthly Enrollment** dataset, January 2013
+  through August 2026, as one typed DuckDB database:
+
+  * **enrollment** - 590,454 rows, one per period x geography (national, 58
+    state-level units, ~3,300 counties of **beneficiary residence**), with all
+    53 published counts: total / Original Medicare / MA-and-other, aged and
+    disabled (with ESRD splits), sex, race, nine age bands, dual-status detail
+    (QMB/SLMB/QDWI-QI, full vs partial), Part A / Part B combinations, and
+    prescription-drug coverage (PDP vs MAPD, LIS/Extra Help).
+  * **period_type is explicit**: 'Month' rows count beneficiaries enrolled in
+    that calendar month; 'Year' rows are the yearly MEAN over enrolled months.
+    An annual mean is neither a point-in-time month count nor a count of
+    distinct beneficiaries ever enrolled in the year.
+  * **suppressed_cells** - every published `*` cell verbatim (3,643,159 cells);
+    a count is NULL in enrollment exactly when it appears here.
+  * **codebook** - all 60 published columns with the official CMS dictionary
+    descriptions (plus the 3 derived columns, flagged as such).
+  * **sources** - pinned identity (URL, SHA-256, bytes) of the published CSV
+    and captured documentation.
+
+  FIPS codes are TEXT with leading zeros and are vintage-specific; every state
+  has an 'Unknown' county row, and state-level units include the territories,
+  'UK' (unknown) and 'FO' (foreign & other outlying areas).
+quick_start_sql: |
+  -- Medicare Advantage share by state, August 2026 (share of the same row's total)
+  SELECT BENE_STATE_ABRVTN AS state, TOT_BENES,
+         ROUND(CAST(MA_AND_OTH_BENES AS DOUBLE) / TOT_BENES, 4) AS ma_share
+  FROM db.enrollment
+  WHERE YEAR = 2026 AND MONTH = 'August' AND BENE_GEO_LVL = 'State'
+  ORDER BY TOT_BENES DESC LIMIT 15;
+footer: |
+  Reconciliation: row count equals the data.cms.gov portal row count (590,454);
+  portal API control rows (national August 2026, Los Angeles County CA August
+  2026, national 'Year' 2025) match the CSV field-by-field; TOT_BENES =
+  ORGNL_MDCR_BENES + MA_AND_OTH_BENES holds exactly on every monthly row,
+  while 'Year' rows can differ by 1 because annual means are rounded
+  independently - direct evidence that 'Year' rows are averages.
+
+  Denominator discipline: there is no published MA-share column; compute
+  shares only within one row (same period, same geography). Never sum across
+  geography levels (they overlap) and never mix 'Month' and 'Year' rows in one
+  aggregate. This is the geography enrollment series - a **different product**
+  from the plan/contract-level MA & Part D enrollment files
+  (`cms-ma-partd-enrollment`), and its monthly point-in-time counts differ by
+  design from the Geographic Variation PUF's full-year-enrollment counts
+  (`cms-medicare-geography`).
+
+  Distinct dates, kept separate: data periods January 2013 - August 2026
+  (2026 has no 'Year' row yet); edition published 2026-11 (catalog modified
+  2026-11-24); file Last-Modified 2026-11-13; retrieved 2026-12-22 UTC; build
+  time in the release manifest.
+
+  License: U.S. government work (public domain). Cite: Centers for Medicare &
+  Medicaid Services, Office of Enterprise Data and Analytics, "Medicare
+  Monthly Enrollment". Build pipeline, QA gates and documentation:
+  https://github.com/ian-nason/cms-medicare-enrollment
