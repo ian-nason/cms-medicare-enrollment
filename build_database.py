@@ -316,13 +316,23 @@ def build() -> None:
                 raise SystemExit(f"GATE H FAILED: control row not unique for {fname}")
             mine = dict(zip(cols, got[0]))
             for k, v in row.items():
-                if str(mine.get(k, "")) != str(v):
+                ours = mine.get(k, "")
+                if k in ID_COLS:
+                    ok = str(ours) == str(v)
+                elif ours == "*" or v == "*":
+                    ok = ours == v
+                else:
+                    # the portal API normalizes the CSV's trailing '.0' away;
+                    # values are whole numbers, so compare numerically
+                    ok = float(ours) == float(v)
+                if not ok:
                     raise SystemExit(f"GATE H FAILED: {fname} field {k}: "
-                                     f"csv={mine.get(k)!r} api={v!r}")
+                                     f"csv={ours!r} api={v!r}")
             api_checked += 1
     print(f"GATE H portal controls: {api_checked} API rows (national August 2026, "
           "Los Angeles County CA August 2026, national 'Year' 2025) equal the CSV "
-          "field-by-field")
+          "field-by-field (ids string-exact; counts numerically - the API strips "
+          "the CSV's trailing '.0')")
     results["H_portal_controls"] = {"rows_compared": api_checked, "fields_per_row": len(cols)}
 
     # ---- GATE I: semantic traps -----------------------------------------------------
