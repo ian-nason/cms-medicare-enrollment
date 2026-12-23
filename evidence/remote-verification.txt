@@ -1,0 +1,31 @@
+== live card viewer flag ==
+19:pretty_name: Medicare Monthly Enrollment by National, State & County, 2013-2026
+22:viewer: false
+== anonymous range request ==
+HTTP/2 302 
+access-control-expose-headers: X-Repo-Commit,X-HF-Warning,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash,RateLimit,RateLimit-Policy
+x-repo-commit: d63e78fb54f8a2e2617d20ee83d199cb86aead50
+HTTP/2 206 
+access-control-allow-headers: Content-Range, Content-Type, Content-Disposition, ETag
+content-range: bytes 0-99/187969536
+== signed-out python (datapond 0.1.8, duckdb<2.1) remote ATTACH ==
+ Downloaded duckdb
+datapond 0.1.8 | duckdb 2.0.1
+rows: (590454,)
+national aug2026: (70900943, 36210520)
+la county: (1721998,)
+suppressed: (3643159,)
+== signed-out R (duckdb 1.5.5) remote ATTACH ==
+Loading required package: DBI
+R duckdb 1.5.5 
+duckdb is storing downloaded extensions and secrets under ~/.duckdb:
+i /home/inason/.duckdb
+This persists across sessions and is shared with the DuckDB CLI and other clients.
+i Run duckdb(shared_home = FALSE) to use a temporary directory instead.
+i See ?duckdb_storage for details and alternatives.
+[1] 0
+[1] 0
+       n
+1 590454
+  TOT_BENES ORGNL_MDCR_BENES MA_AND_OTH_BENES
+1  69476456         34133868         35342588

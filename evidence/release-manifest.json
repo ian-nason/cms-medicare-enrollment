@@ -1,0 +1,128 @@
+{
+  "attach_file": "cms_medicare_enrollment.duckdb",
+  "build": {
+    "built_at": "2026-12-23T02:01:01Z",
+    "command": "python build_database.py download && python build_database.py build",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": null
+  },
+  "coverage": {
+    "data_date_range": "2013-01..2026-08 (monthly + annual means)"
+  },
+  "dataset_id": "cms-medicare-enrollment-database",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 187969536,
+      "name": "cms_medicare_enrollment.duckdb",
+      "role": "database",
+      "sha256": "79cca241d80d4ea8ae5e1a7133563462a5175451164065ed549d48294e9820db"
+    },
+    {
+      "bytes": 8164,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "06c3b10960862c8f3dd521ae5039fbd1294b4418ffe19d972046aae7b366049d"
+    }
+  ],
+  "hf_repo": "Nason/cms-medicare-enrollment-database",
+  "manifest_version": 1,
+  "publication": {
+    "command": "/home/inason/datapond-scratch/run-20261222-fable/cms-geo/venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261222-fable/cms-geo/db/cms_medicare_enrollment.duckdb --dictionary DICTIONARY.md --source-manifest evidence/source-manifest.json --build-receipt evidence/build-receipt.json --data-date-range 2013-01..2026-08 (monthly + annual means) --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "61010af991eed5372b5ca6985734bebc4f060854",
+    "published_at": "2026-12-23T02:30:19Z"
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/government-works",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "codebook": 63,
+      "enrollment": 590454,
+      "sources": 8,
+      "suppressed_cells": 3643159
+    },
+    "tables": 4,
+    "total_rows": 4233684
+  },
+  "sources": {
+    "dataset": "cms-medicare-enrollment",
+    "dataset_uuid": "d7fabe1e-d19b-4333-9eff-e80e0643f2fd",
+    "documentation": [
+      {
+        "component": "data_dictionary_json",
+        "note": "official interactive data dictionary (loaded into the codebook table); human-readable page: https://data.cms.gov/resources/medicare-monthly-enrollment-data-dictionary",
+        "sha256": "e6229de6e57a2d53ff8700d70c8b6e6e2ef4120ede401df8942bfa6e0a001323",
+        "url": "https://dictionary.cms.gov/dictionary-api/v1/dictionaryset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/dictionary"
+      },
+      {
+        "component": "methodology_page",
+        "note": "official methodology (interactive page; defines monthly counts and 'Year' rows as yearly enrollee averages)",
+        "sha256": null,
+        "url": "https://data.cms.gov/resources/medicare-monthly-enrollment-methodology"
+      },
+      {
+        "component": "catalog_entry",
+        "note": "data.cms.gov catalog entry for dataset d7fabe1e-d19b-4333-9eff-e80e0643f2fd",
+        "sha256": "f06fb512cb5e4e95bd0b14fe00d35d253444705b8eaba2bddc19e3106778d5e8",
+        "url": "https://data.cms.gov/data.json"
+      },
+      {
+        "component": "portal_row_stats",
+        "note": "portal row count at retrieval: total_rows 590454",
+        "sha256": "17d7a5f7934e69f1b3eba201a03a2ffba957834a23fd2f5ea463becd607e2eae",
+        "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data/stats"
+      },
+      {
+        "component": "api_control_national_aug2026",
+        "note": "portal API control row (compared field-by-field in GATE H)",
+        "sha256": "75f39490a397668f9cd1e04747d4f7e5166b3cdf8c8fc70962aced81b8a270e9",
+        "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2026&filter[MONTH]=August&filter[BENE_GEO_LVL]=National"
+      },
+      {
+        "component": "api_control_la_county_aug2026",
+        "note": "portal API control row, Los Angeles County CA (GATE H)",
+        "sha256": "359a22accb41bf99179b20ba6e03574f88dd1262cf2fc6e52e588de398b53ec3",
+        "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2026&filter[MONTH]=August&filter[BENE_FIPS_CD]=06037"
+      },
+      {
+        "component": "api_control_national_year2025",
+        "note": "portal API control row, 2025 annual-mean ('Year') period (GATE H)",
+        "sha256": "667b71e18d07d5ecb9ce76a784d6050aa4f673d02bce4b3f90d0ef80e2f1ded9",
+        "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2025&filter[MONTH]=Year&filter[BENE_GEO_LVL]=National"
+      }
+    ],
+    "edition": "through August 2026 (published 2026-11, catalog modified 2026-11-24)",
+    "files": [
+      {
+        "bytes": 217145420,
+        "component": "monthly_enrollment_csv",
+        "http_last_modified": "Fri, 13 Nov 2026 20:14:18 GMT",
+        "retrieved_utc": "2026-12-22T18:30:06Z",
+        "sha256": "d838710e40aae5a56d8de9c831a53bc9f619104f3db1eb1a5a00389329374689",
+        "url": "https://data.cms.gov/sites/default/files/2026-11/8c142282-f324-449e-8002-cd9ee6fadc95/Medicare%20Monthly%20Enrollment%20Data_August%202026.csv"
+      }
+    ],
+    "landing_page": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment"
+  },
+  "verified": {
+    "data_revision": "b8f5441763bbc1353bc6c6678993428dd06470b3",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "cms_medicare_enrollment.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "d63e78fb54f8a2e2617d20ee83d199cb86aead50",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-medicare-enrollment-database/resolve/d63e78fb54f8a2e2617d20ee83d199cb86aead50/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cms-medicare-enrollment-database/resolve/d63e78fb54f8a2e2617d20ee83d199cb86aead50/README.md",
+      "cms_medicare_enrollment.duckdb": "https://huggingface.co/datasets/Nason/cms-medicare-enrollment-database/resolve/d63e78fb54f8a2e2617d20ee83d199cb86aead50/cms_medicare_enrollment.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-medicare-enrollment-database/resolve/d63e78fb54f8a2e2617d20ee83d199cb86aead50/release-manifest.json"
+    },
+    "verified_at": "2026-12-23T02:31:00Z"
+  }
+}
