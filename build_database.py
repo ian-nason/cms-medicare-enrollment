@@ -378,6 +378,17 @@ def build() -> None:
     # ---- codebook ---------------------------------------------------------------------
     dic = json.loads((HERE / "evidence/docs/enroll-dictionary-api.json").read_text())
     fields = {f["name"].upper(): f for f in dic["data"]["fields"]}
+    # Two CSV headers differ from the official dictionary's field names:
+    # the dictionary writes 'Prscrptn_Drug_No LIS_Benes' (space) and
+    # 'Prscrptn_Drug_Deemed_Eligible_LIS_Benes' (no 'FULL').
+    DICT_ALIASES = {
+        "PRSCRPTN_DRUG_NO_LIS_BENES": "PRSCRPTN_DRUG_NO LIS_BENES",
+        "PRSCRPTN_DRUG_DEEMED_ELIGIBLE_FULL_LIS_BENES":
+            "PRSCRPTN_DRUG_DEEMED_ELIGIBLE_LIS_BENES",
+    }
+    for csv_name, dict_name in DICT_ALIASES.items():
+        if csv_name not in fields and dict_name in fields:
+            fields[csv_name] = fields[dict_name]
     missing = [c for c in cols if c not in fields]
     if missing:
         raise SystemExit(f"codebook: columns missing from the official dictionary: {missing}")
@@ -395,6 +406,12 @@ def build() -> None:
                         "recent years); 'Unknown' counties use xx999-style codes.",
         "TOT_BENES": "Equals ORGNL_MDCR_BENES + MA_AND_OTH_BENES exactly on monthly "
                      "rows; 'Year' rows can differ by 1 (independently rounded means).",
+        "PRSCRPTN_DRUG_NO_LIS_BENES":
+            "CSV header; the official dictionary lists this field as "
+            "'Prscrptn_Drug_No LIS_Benes'.",
+        "PRSCRPTN_DRUG_DEEMED_ELIGIBLE_FULL_LIS_BENES":
+            "CSV header; the official dictionary lists this field as "
+            "'Prscrptn_Drug_Deemed_Eligible_LIS_Benes'.",
     }
     for c in cols:
         f = fields[c]
