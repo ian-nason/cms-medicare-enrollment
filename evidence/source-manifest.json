@@ -1,0 +1,60 @@
+{
+  "dataset": "cms-medicare-enrollment",
+  "edition": "through August 2026 (published 2026-11, catalog modified 2026-11-24)",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+  "dataset_uuid": "d7fabe1e-d19b-4333-9eff-e80e0643f2fd",
+  "files": [
+    {
+      "component": "monthly_enrollment_csv",
+      "url": "https://data.cms.gov/sites/default/files/2026-11/8c142282-f324-449e-8002-cd9ee6fadc95/Medicare%20Monthly%20Enrollment%20Data_August%202026.csv",
+      "sha256": "d838710e40aae5a56d8de9c831a53bc9f619104f3db1eb1a5a00389329374689",
+      "bytes": 217145420,
+      "http_last_modified": "Fri, 13 Nov 2026 20:14:18 GMT",
+      "retrieved_utc": "2026-12-22T18:30:06Z"
+    }
+  ],
+  "documentation": [
+    {
+      "component": "data_dictionary_json",
+      "url": "https://dictionary.cms.gov/dictionary-api/v1/dictionaryset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/dictionary",
+      "sha256": "e6229de6e57a2d53ff8700d70c8b6e6e2ef4120ede401df8942bfa6e0a001323",
+      "note": "official interactive data dictionary (loaded into the codebook table); human-readable page: https://data.cms.gov/resources/medicare-monthly-enrollment-data-dictionary"
+    },
+    {
+      "component": "methodology_page",
+      "url": "https://data.cms.gov/resources/medicare-monthly-enrollment-methodology",
+      "sha256": null,
+      "note": "official methodology (interactive page; defines monthly counts and 'Year' rows as yearly enrollee averages)"
+    },
+    {
+      "component": "catalog_entry",
+      "url": "https://data.cms.gov/data.json",
+      "sha256": "f06fb512cb5e4e95bd0b14fe00d35d253444705b8eaba2bddc19e3106778d5e8",
+      "note": "data.cms.gov catalog entry for dataset d7fabe1e-d19b-4333-9eff-e80e0643f2fd"
+    },
+    {
+      "component": "portal_row_stats",
+      "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data/stats",
+      "sha256": "17d7a5f7934e69f1b3eba201a03a2ffba957834a23fd2f5ea463becd607e2eae",
+      "note": "portal row count at retrieval: total_rows 590454"
+    },
+    {
+      "component": "api_control_national_aug2026",
+      "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2026&filter[MONTH]=August&filter[BENE_GEO_LVL]=National",
+      "sha256": "75f39490a397668f9cd1e04747d4f7e5166b3cdf8c8fc70962aced81b8a270e9",
+      "note": "portal API control row (compared field-by-field in GATE H)"
+    },
+    {
+      "component": "api_control_la_county_aug2026",
+      "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2026&filter[MONTH]=August&filter[BENE_FIPS_CD]=06037",
+      "sha256": "359a22accb41bf99179b20ba6e03574f88dd1262cf2fc6e52e588de398b53ec3",
+      "note": "portal API control row, Los Angeles County CA (GATE H)"
+    },
+    {
+      "component": "api_control_national_year2025",
+      "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter[YEAR]=2025&filter[MONTH]=Year&filter[BENE_GEO_LVL]=National",
+      "sha256": "667b71e18d07d5ecb9ce76a784d6050aa4f673d02bce4b3f90d0ef80e2f1ded9",
+      "note": "portal API control row, 2025 annual-mean ('Year') period (GATE H)"
+    }
+  ]
+}

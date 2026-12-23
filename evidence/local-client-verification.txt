@@ -1,0 +1,18 @@
+== python duckdb 1.5.5 local read-only ==
+python duckdb 1.5.5
+tables: [('codebook', 63), ('enrollment', 590454), ('sources', 8), ('suppressed_cells', 3643159)]
+national aug2026: (70900943, 34690423, 36210520)
+== R duckdb 1.5.5 local ==
+Loading required package: DBI
+R duckdb 1.5.5 
+duckdb is storing downloaded extensions and secrets under ~/.duckdb:
+i /home/inason/.duckdb
+This persists across sessions and is shared with the DuckDB CLI and other clients.
+i Run duckdb(shared_home = FALSE) to use a temporary directory instead.
+i See ?duckdb_storage for details and alternatives.
+       n
+1 590454
+  TOT_BENES
+1  70900943
+  suppressed
+1    3643159
